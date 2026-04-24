@@ -1,0 +1,55 @@
+import copy
+
+# Available resources
+available = [3, 3, 2]
+
+# Allocation matrix
+allocation = [
+    [0, 1, 0],
+    [2, 0, 0],
+    [3, 0, 2],
+    [2, 1, 1],
+    [0, 0, 2]
+]
+
+# Max matrix
+maximum = [
+    [7, 5, 3],
+    [3, 2, 2],
+    [9, 0, 2],
+    [2, 2, 2],
+    [4, 3, 3]
+]
+
+n = len(allocation)
+m = len(available)
+
+# Calculate Need matrix
+need = []
+for i in range(n):
+    need.append([maximum[i][j] - allocation[i][j] for j in range(m)])
+
+finish = [False] * n
+safe_sequence = []
+
+while len(safe_sequence) < n:
+    found = False
+
+    for i in range(n):
+        if not finish[i]:
+            if all(need[i][j] <= available[j] for j in range(m)):
+                for j in range(m):
+                    available[j] += allocation[i][j]
+
+                safe_sequence.append(i)
+                finish[i] = True
+                found = True
+
+    if not found:
+        break
+
+if len(safe_sequence) == n:
+    print("SAFE STATE")
+    print("Safe Sequence:", safe_sequence)
+else:
+    print("UNSAFE STATE")

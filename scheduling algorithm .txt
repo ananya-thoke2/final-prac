@@ -1,0 +1,105 @@
+ASE IDEA (COMMON)
+processes = [
+    ["P1", 0, 4],
+    ["P2", 2, 16],
+    ["P3", 6, 12],
+    ["P4", 7, 8],
+    ["P5", 13, 2]
+]
+✅ 1️⃣ FCFS (First Come First Serve)
+
+👉 No sorting needed (already arrival order)
+
+processes = [["P1",0,4],["P2",2,16],["P3",6,12],["P4",7,8],["P5",13,2]]
+
+time = 0
+
+for p in processes:
+    if time < p[1]:
+        time = p[1]
+
+    print(p[0], "starts at", time)
+    time += p[2]
+
+🧠 Memory:
+
+FIRST come FIRST serve
+✅ 2️⃣ ROUND ROBIN (Preemptive)
+
+👉 Same CPU time slice (quantum)
+
+processes = [["P1",0,4],["P2",2,16],["P3",6,12],["P4",7,8],["P5",13,2]]
+burst = [4,16,12,8,2]
+
+q = 3
+time = 0
+
+while any(burst):
+    for i in range(len(processes)):
+        if burst[i] > 0:
+            if burst[i] > q:
+                time += q
+                burst[i] -= q
+            else:
+                time += burst[i]
+                burst[i] = 0
+
+            print(processes[i][0], "->", time)
+
+🧠 Memory:
+
+TIME SLICE rotation
+✅ 3️⃣ PRIORITY SCHEDULING (Non-preemptive)
+
+👉 Lower number = higher priority
+
+processes = [
+    ["P1",2,0,4],
+    ["P2",1,2,16],
+    ["P3",3,6,12],
+    ["P4",2,7,8],
+    ["P5",1,13,2]
+]
+
+time = 0
+done = []
+
+while len(done) < len(processes):
+    ready = [p for p in processes if p not in done and p[2] <= time]
+
+    if not ready:
+        time += 1
+        continue
+
+    p = min(ready, key=lambda x: x[1])  # priority
+
+    print(p[0], "runs at", time)
+    time += p[3]
+    done.append(p)
+
+🧠 Memory:
+
+SMALL priority number wins
+✅ 4️⃣ SJF (Non-preemptive)
+
+👉 Shortest job first
+
+processes = [["P1",0,4],["P2",2,16],["P3",6,12],["P4",7,8],["P5",13,2]]
+
+time = 0
+done = []
+
+while len(done) < len(processes):
+    ready = [p for p in processes if p not in done and p[1] <= time]
+
+    if not ready:
+        time += 1
+        continue
+
+    p = min(ready, key=lambda x: x[2])  # shortest burst
+
+    print(p[0], "starts at", time)
+    time += p[2]
+    done.append(p)
+
+🧠 Memory:
